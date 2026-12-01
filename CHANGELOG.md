@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-11-29
+
+No source or API changes. The crate's `Cargo.toml` dependency requirements are
+unchanged; this release refreshes the committed `Cargo.lock`.
+
+### Security
+- **`url` `2.5.8` → `2.5.9`** in `Cargo.lock` (with `form_urlencoded` `1.2.2` →
+  `1.2.3`), clearing **RUSTSEC-2026-0592** (stack overflow in `Url::origin()` on
+  nested `blob:` URLs). `url` enters only under the `actix` feature, transitively
+  through `actix-web`, and this crate never calls `Url::origin()`. Downstream
+  `actix` applications that call it on untrusted input should update `url` in
+  their own lockfiles (`cargo update -p url`).
+- **`actix-http` `3.21.0` → `3.22.0`** in `Cargo.lock` (`#18`), clearing
+  **RUSTSEC-2026-0552**, **RUSTSEC-2026-0553**, and **RUSTSEC-2026-0554**.
+  Applications should also update `actix-http` in their own lockfiles.
+
+### Dependencies
+Updated locked dependency versions from Dependabot PR `#21` (`Cargo.lock` only):
+- `actix-web` `4.19.0` → `4.20.0` (with `actix-web-codegen` `4.5.0` → `4.6.0`)
+- `bytes` `1.12.1` → `1.12.2`
+- `pin-project-lite` `0.2.17` → `0.2.18`
+
+### Documentation
+- Added `SECURITY.md` with the supported versions, scope, and private reporting
+  process (`#18`).
+
 ## [0.6.0] - 2026-11-14
 
 ### Security
